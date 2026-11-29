@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071411" />
+  <meta name="description" content="LectureMotion AI - Turn your notes into visual teaching lessons." />
+
+  <title>LectureMotion AI</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">LM</div>
+      <div class="brand-text">
+        <h1>LectureMotion <span>AI</span></h1>
+        <p>Your personal AI lecturer</p>
+      </div>
+    </div>
+
+    <button class="profile-button" id="profileButton">
+      <span>👤</span>
+    </button>
+  </header>
+
+  <!-- MAIN APP -->
+  <main class="app-container">
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+      <div class="welcome-tag">YOUR AI LEARNING STUDIO</div>
+
+      <h2>Turn your notes into<br />
+        <span>visual lessons.</span>
+      </h2>
+
+      <p>
+        Paste your notes. Let AI explain, illustrate and teach
+        you everything step by step.
+      </p>
+    </section>
+
+    <!-- QUICK FEATURES -->
+    <section class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🎙️</div>
+        <h3>AI Teacher</h3>
+        <p>Listen to lessons naturally</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎬</div>
+        <h3>Visual Lessons</h3>
+        <p>Learn through animated scenes</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Smart Revision</h3>
+        <p>Prepare for CATs and exams</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>My Library</h3>
+        <p>Keep all your lessons</p>
+      </div>
+
+    </section>
+
+    <!-- NOTE INPUT SECTION -->
+    <section class="lesson-creator">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">LESSON CREATOR</span>
+          <h2>Create a lesson</h2>
+        </div>
+
+        <span class="creator-badge">AI POWERED</span>
+      </div>
+
+      <label for="lessonTitle">Lesson title</label>
+
+      <input
+        type="text"
+        id="lessonTitle"
+        placeholder="e.g. Social Policy and Administration"
+      />
+
+      <label for="notesInput">Paste your lecture notes</label>
+
+      <textarea
+        id="notesInput"
+        placeholder="Paste your notes here...
+
+Your notes will be transformed into explanations, teaching scenes, examples and revision highlights."
+      ></textarea>
+
+      <div class="input-footer">
+        <span id="wordCount">0 words</span>
+        <button id="clearNotes" class="text-button">Clear notes</button>
+      </div>
+
+      <!-- LESSON SETTINGS -->
+      <div class="settings-grid">
+
+        <div class="setting-item">
+          <label for="lessonDuration">Lesson duration</label>
+
+          <select id="lessonDuration">
+            <option value="3">3 minutes</option>
+            <option value="5" selected>5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="20">20 minutes</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <label for="teachingStyle">Teaching style</label>
+
+          <select id="teachingStyle">
+            <option value="visual">Visual explanation</option>
+            <option value="classroom">Classroom lecturer</option>
+            <option value="whiteboard">Whiteboard teaching</option>
+            <option value="storytelling">Storytelling</option>
+            <option value="exam">Exam preparation</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <label for="teacherVoice">Teacher voice</label>
+
+          <select id="teacherVoice">
+            <option value="female">Female teacher</option>
+            <option value="male">Male teacher</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- GENERATE BUTTON -->
+      <button id="generateLesson" class="generate-button">
+        <span>✨</span>
+        Generate teaching lesson
+      </button>
+
+      <p class="creator-note">
+        Your notes will be organized into teaching scenes with explanations,
+        highlights and narration.
+      </p>
+
+    </section>
+
+    <!-- VIDEO / LESSON AREA -->
+    <section id="lessonSection" class="lesson-section hidden">
+
+      <div class="lesson-top">
+        <div>
+          <span class="section-label">YOUR GENERATED LESSON</span>
+          <h2 id="generatedTitle">Your lesson</h2>
+        </div>
+
+        <button id="closeLesson" class="close-button">✕</button>
+      </div>
+
+      <!-- VISUAL TEACHER STAGE -->
+      <div class="teacher-stage" id="teacherStage">
+
+        <div class="stage-background"></div>
+
+        <div class="teacher-content">
+
+          <div class="teacher-avatar" id="teacherAvatar">
+            <span>👨‍🏫</span>
+          </div>
+
+          <div class="lesson-scene">
+            <span id="sceneNumber">SCENE 01</span>
+
+            <h2 id="sceneHeading">Welcome to your lesson</h2>
+
+            <p id="sceneText">
+              Your lesson content will appear here.
+            </p>
+
+            <div id="sceneVisual" class="scene-visual">
+              <div class="visual-node">KEY CONCEPT</div>
+              <div class="visual-arrow">↓</div>
+              <div class="visual-node secondary-node">EXPLANATION</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="stage-caption" id="stageCaption">
+          Your AI teacher is ready.
+        </div>
+
+      </div>
+
+      <!-- LESSON CONTROLS -->
+      <div class="lesson-controls">
+
+        <button id="previousScene" class="control-button">
+          ◀
+        </button>
+
+        <button id="playLesson" class="play-button">
+          ▶ Play lesson
+        </button>
+
+        <button id="nextScene" class="control-button">
+          ▶
+        </button>
+
+      </div>
+
+      <!-- SCENE PROGRESS -->
+      <div class="scene-progress-container">
+        <div id="sceneProgress" class="scene-progress"></div>
+      </div>
+
+      <div class="scene-information">
+        <span id="sceneCounter">Scene 1</span>
+        <span id="lessonStatus">Ready</span>
+      </div>
+
+    </section>
+
+    <!-- STUDY TOOLS -->
+    <section class="study-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">STUDY SMARTER</span>
+          <h2>Your study tools</h2>
+        </div>
+      </div>
+
+      <div class="study-tool-card">
+        <div class="study-tool-icon">📝</div>
+
+        <div>
+          <h3>CAT Questions</h3>
+          <p>Test yourself on your notes</p>
+        </div>
+
+        <span class="tool-arrow">→</span>
+      </div>
+
+      <div class="study-tool-card">
+        <div class="study-tool-icon">🧠</div>
+
+        <div>
+          <h3>Flashcards</h3>
+          <p>Remember key definitions</p>
+        </div>
+
+        <span class="tool-arrow">→</span>
+      </div>
+
+      <div class="study-tool-card">
+        <div class="study-tool-icon">📖</div>
+
+        <div>
+          <h3>Short Notes</h3>
+          <p>Summarize difficult topics</p>
+        </div>
+
+        <span class="tool-arrow">→</span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-navigation">
+
+    <button class="nav-item active">
+      <span>⌂</span>
+      <small>Home</small>
+    </button>
+
+    <button class="nav-item">
+      <span>📚</span>
+      <small>Lessons</small>
+    </button>
+
+    <button class="nav-item">
+      <span>🧠</span>
+      <small>Study</small>
+    </button>
+
+    <button class="nav-item">
+      <span>👤</span>
+      <small>Profile</small>
+    </button>
+
+  </nav>
+
+  <!-- JAVASCRIPT FILES -->
+  <script src="app.js"></script>
+  <script src="ai.js"></script>
+  <script src="voice.js"></script>
+  <script src="visuals.js"></script>
+
+</body>
+</html>
